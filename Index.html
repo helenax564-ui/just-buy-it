@@ -1,0 +1,429 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JUST BUY IT — Squishy Store</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+  background: #fffaf5;
+  color: #332923;
+}
+
+header {
+  padding: 18px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #fffaf5;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  border-bottom: 1px solid #f0e8df;
+}
+
+.logo {
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: -1px;
+}
+
+.logo span {
+  color: #c77c69;
+}
+
+.cart {
+  background: #382c25;
+  color: white;
+  border: none;
+  border-radius: 30px;
+  padding: 11px 17px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.hero {
+  margin: 22px auto;
+  width: 90%;
+  min-height: 390px;
+  border-radius: 24px;
+  background: #f1dfd1;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  position: relative;
+}
+
+.hero-content {
+  padding: 35px;
+  max-width: 430px;
+  z-index: 2;
+}
+
+.tag {
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: #9b6552;
+  font-weight: 700;
+}
+
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(36px, 7vw, 58px);
+  line-height: 1.08;
+  margin: 18px 0;
+}
+
+.hero p {
+  color: #796458;
+  line-height: 1.7;
+  font-size: 14px;
+}
+
+.shop-btn {
+  display: inline-block;
+  margin-top: 23px;
+  padding: 14px 24px;
+  background: #382c25;
+  color: white;
+  text-decoration: none;
+  border-radius: 30px;
+  font-size: 13px;
+}
+
+.hero-image {
+  position: absolute;
+  right: 0;
+  width: 55%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.95;
+  mask-image: linear-gradient(to right, transparent, black 25%);
+}
+
+.section {
+  width: 90%;
+  margin: 60px auto;
+}
+
+.section-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  margin-bottom: 25px;
+}
+
+.section h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 32px;
+}
+
+.section-top p {
+  color: #9b8b7c;
+  font-size: 13px;
+  margin-top: 7px;
+}
+
+.categories {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding-bottom: 12px;
+  margin-bottom: 25px;
+}
+
+.categories button {
+  padding: 10px 18px;
+  border-radius: 30px;
+  border: 1px solid #e9ddd1;
+  background: transparent;
+  white-space: nowrap;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.categories button.active {
+  background: #382c25;
+  color: white;
+  border-color: #382c25;
+}
+
+.products {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.product {
+  min-width: 0;
+}
+
+.product-img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 17px;
+  background: #f1e6dc;
+}
+
+.product h3 {
+  font-size: 14px;
+  margin-top: 12px;
+}
+
+.product p {
+  font-size: 12px;
+  color: #978577;
+  margin-top: 5px;
+}
+
+.price-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+  margin-top: 12px;
+}
+
+.price {
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.add {
+  border: none;
+  background: #e9d4c3;
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.promo {
+  background: #e9d4c3;
+  border-radius: 22px;
+  padding: 35px 25px;
+  text-align: center;
+}
+
+.promo h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 29px;
+}
+
+.promo p {
+  font-size: 13px;
+  color: #786356;
+  margin-top: 10px;
+  line-height: 1.7;
+}
+
+footer {
+  padding: 35px 7%;
+  text-align: center;
+  color: #968575;
+  font-size: 12px;
+  border-top: 1px solid #eee4da;
+}
+
+@media (min-width: 700px) {
+  .products {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 25px;
+  }
+  .hero {
+    min-height: 460px;
+  }
+  .hero-content {
+    padding: 60px;
+  }
+}.hero-image {
+  width: 42%;
+  height: 75%;
+  right: 3%;
+  object-fit: contain;
+  opacity: 0.85;
+  mask-image: none;
+  pointer-events: none;
+}
+
+.hero-content {
+  max-width: 65%;
+  padding: 25px;
+}
+
+.hero h1 {
+  font-size: 38px;
+  line-height: 1.12;
+  }
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">JUST <span>BUY IT.</span></div>
+  <button class="cart" onclick="showCart()">🛍 Bag (<span id="cartCount">0</span>)</button>
+</header>
+
+<section class="hero">
+  <div class="hero-content">
+    <div class="tag">A LITTLE JOY EVERYDAY</div>
+    <h1>Squish your<br>stress away.</h1>
+    <p>Soft things. Happy feelings.<br>Find your new favorite squishy.</p>
+    <a href="#shop" class="shop-btn">Shop collection ↗</a>
+  </div>
+
+  <img class="hero-image"
+    src="https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=900&q=80"
+    alt="Cute soft toys">
+</section>
+
+<section class="section" id="shop">
+  <div class="section-top">
+    <div>
+      <h2>Our collection</h2>
+      <p>Little things that make you happy.</p>
+    </div>
+  </div>
+
+  <div class="categories">
+    <button class="active" onclick="filterProducts('All',this)">All items</button>
+    <button onclick="filterProducts('Food',this)">Food</button>
+    <button onclick="filterProducts('Animal',this)">Animals</button>
+    <button onclick="filterProducts('Cute',this)">Cute stuff</button>
+  </div>
+
+  <div class="products" id="products"></div>
+</section>
+
+<section class="section">
+  <div class="promo">
+    <div class="tag">YOUR DAILY DOSE OF HAPPINESS</div>
+    <h2>Stressful day?<br>Let's squish it.</h2>
+    <p>Warning: may cause excessive smiling<br>and uncontrollable squishing.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="logo">JUST <span>BUY IT.</span></div>
+  <p style="margin-top:10px">SQUISH YOUR STRESS AWAY.</p>
+  <p style="margin-top:15px">© 2026 JUST BUY IT. All rights reserved.</p>
+</footer>
+
+<script>
+const items = [
+  {
+    name: "Strawberry Cake",
+    category: "Food",
+    price: 25000,
+    desc: "Sweet & slow rising",
+    img: "https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=600&q=80"
+  },
+  {
+    name: "Soft Teddy",
+    category: "Animal",
+    price: 35000,
+    desc: "Super soft & cuddly",
+    img: "https://images.unsplash.com/photo-1559454403-b8fb88521f11?auto=format&fit=crop&w=600&q=80"
+  },
+  {
+    name: "Peach Squishy",
+    category: "Food",
+    price: 20000,
+    desc: "Peachy soft feeling",
+    img: "https://images.unsplash.com/photo-1523049673857-eb18f1d7b578?auto=format&fit=crop&w=600&q=80"
+  },
+  {
+    name: "Cute Bunny",
+    category: "Cute",
+    price: 30000,
+    desc: "Your pocket companion",
+    img: "https://images.unsplash.com/photo-1535241749838-299277a9c5a7?auto=format&fit=crop&w=600&q=80"
+  }
+];
+
+let cart = [];
+
+function formatPrice(price) {
+  return "Rp" + price.toLocaleString("id-ID");
+}
+
+function renderProducts(list = items) {
+  const container = document.getElementById("products");
+  container.innerHTML = "";
+
+  list.forEach((item) => {
+    container.innerHTML += `
+      <div class="product">
+        <img class="product-img" src="${item.img}" alt="${item.name}">
+        <h3>${item.name}</h3>
+        <p>${item.desc}</p>
+        <div class="price-row">
+          <span class="price">${formatPrice(item.price)}</span>
+          <button class="add" onclick="addToCart('${item.name}')">+</button>
+        </div>
+      </div>
+    `;
+  });
+}
+
+function filterProducts(category,button) {
+  document.querySelectorAll(".categories button").forEach(btn => {
+    btn.classList.remove("active");
+  });
+  button.classList.add("active");
+
+  if(category === "All") {
+    renderProducts(items);
+  } else {
+    renderProducts(items.filter(item => item.category === category));
+  }
+}
+
+function addToCart(name) {
+  cart.push(name);
+  document.getElementById("cartCount").textContent = cart.length;
+}
+
+function showCart() {
+  if(cart.length === 0) {
+    alert("Your bag is empty. Let's find something cute!");
+    return;
+  }
+
+  let summary = {};
+  cart.forEach(name => {
+    summary[name] = (summary[name] || 0) + 1;
+  });
+
+  let message = "YOUR BAG:\\n\\n";
+  let total = 0;
+
+  Object.keys(summary).forEach(name => {
+    let item = items.find(p => p.name === name);
+    message += name + " x" + summary[name] + " — " + formatPrice(item.price * summary[name]) + "\\n";
+    total += item.price * summary[name];
+  });
+
+  message += "\\nTOTAL: " + formatPrice(total);
+  alert(message);
+}
+
+renderProducts();
+</script>
+
+</body>
+</html>
